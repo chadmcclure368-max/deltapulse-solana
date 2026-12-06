@@ -1,0 +1,69 @@
+name: Build, Seed Devnet & Deploy DeltaPulse to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      reseed:
+        description: "Force re-run Solana Devnet keeper seeding & trades"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Run quant unit tests
+        run: npm test
+      - name: Seed live Solana Devnet markets & execute multi-wallet swaps + LP + dC_t accrual
+        run: |
+          NEED_SEED=$(node -e "const p=require('./src/data/onchain_proof.json'); console.log((p.summary && p.summary.marketsCreated > 0) ? 'no' : 'yes')")
+          if [ "$NEED_SEED" = "yes" ] || [ "${{ github.event.inputs.reseed }}" = "true" ]; then
+            node keeper/seed_and_trade.cjs
+          else
+            echo "onchain_proof.json already populated; skipping reseed."
+          fi
+      - name: Commit verified onchain_proof.json back to repo
+        run: |
+          if ! git diff --quiet src/data/onchain_proof.json; then
+            git config user.name "DeltaPulse Keeper Bot"
+            git config user.email "deltapulse-keeper@users.noreply.github.com"
+            git add src/data/onchain_proof.json
+            git commit -m "chore(devnet): record verified live Solana Devnet markets, swaps, LP & dC_t proof [skip ci]"
+            git push origin HEAD:main || true
+          fi
+      - name: TypeScript strict check & Vite production build
+        run: npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

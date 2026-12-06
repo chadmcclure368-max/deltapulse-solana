@@ -1,0 +1,21 @@
+{
+  "generatedAt": null,
+  "cluster": "devnet",
+  "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
+  "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
+  "builderWallet": null,
+  "traderWallets": [],
+  "markets": [],
+  "groups": [],
+  "transactions": [],
+  "summary": {
+    "marketsCreated": 0,
+    "groupMarketsCreated": 0,
+    "uniqueWallets": 0,
+    "totalSwaps": 0,
+    "totalVolumeUsdc": 0,
+    "estimatedFeesUsdc": 0,
+    "lpDeposits": 0,
+    "accrualsAndHarvests": 0
+  }
+}

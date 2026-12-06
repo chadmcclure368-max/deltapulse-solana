@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.log
+devnet-wallet*.json
+.env
+.env.*

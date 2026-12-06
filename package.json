@@ -1,0 +1,31 @@
+{
+  "name": "deltapulse-solana",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Perp-Anchored Binary & Multi-Outcome Dynamic pm-AMM Terminal, Live Black-Scholes Mispricing Engine & dC_t LP Yield Harvester on Solana.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/quant.test.mjs",
+    "keeper:seed": "node keeper/seed_and_trade.cjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.0.1",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7"
+  }
+}
