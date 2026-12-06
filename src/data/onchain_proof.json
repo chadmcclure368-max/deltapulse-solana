@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-06T13:38:44.887Z",
+  "generatedAt": "2026-12-06T13:42:23.216Z",
   "cluster": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
   "liveSpotSnapshot": {
-    "SOL": 60.34,
-    "BTC": 45913,
-    "ETH": 1412,
-    "JUP": 0.2067
+    "SOL": 60.2,
+    "BTC": 45750,
+    "ETH": 1408,
+    "JUP": 0.2069
   },
-  "builderWallet": "9TRZJ26cX4m4pXhWP8n5SJx5U55EbqZhH1L4n8JKnYke",
+  "builderWallet": "B92NNSibBAA7iiQniszuexbqskmMUpdTULMCeGmxfZnn",
   "traderWallets": [
-    "4Y1G9xnQLHHH5hQvoyWgzaQirycBoBTrEgV3TZUJTzyx",
-    "A6wBueu3r8dSE9NxK1wpJzbphTrY3KZ6yQAhfQPxCBFM"
+    "GaZ1APZMwE5yBVXZNyrCd3RS4FqC3YyzNrjf3UKviWtz",
+    "EeNHTabQfmdEnSF6AF9tNVPUxG5X1W4mSoiue3oxWur"
   ],
   "markets": [],
   "groups": [],
