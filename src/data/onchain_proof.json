@@ -1,17 +1,26 @@
 {
-  "generatedAt": null,
+  "generatedAt": "2026-12-06T13:31:36.327Z",
   "cluster": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
-  "builderWallet": null,
-  "traderWallets": [],
+  "liveSpotSnapshot": {
+    "SOL": 61.02,
+    "BTC": 46596,
+    "ETH": 1430,
+    "JUP": 0.2083
+  },
+  "builderWallet": "6knVWxodb9bQparnz8GRHq1QnjhLt9y6d86xE6jzYm9H",
+  "traderWallets": [
+    "EsvhHnQ1V2b1gRpQqPVimubACYaRJ1sGDosAG94MsSuJ",
+    "6mg38ek7W6hUJfdC6M6mrMuboc8xLSKJVN8VxY4KNqbd"
+  ],
   "markets": [],
   "groups": [],
   "transactions": [],
   "summary": {
     "marketsCreated": 0,
     "groupMarketsCreated": 0,
-    "uniqueWallets": 0,
+    "uniqueWallets": 3,
     "totalSwaps": 0,
     "totalVolumeUsdc": 0,
     "estimatedFeesUsdc": 0,
