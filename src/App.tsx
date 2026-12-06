@@ -137,6 +137,11 @@ export default function App() {
           // Skip malformed group accounts
         }
       }
+      gList.sort((a, b) => {
+        const va = a.legs.reduce((s, l) => s + l.poolValUsdc, 0);
+        const vb = b.legs.reduce((s, l) => s + l.poolValUsdc, 0);
+        return vb - va;
+      });
       setGroups(gList);
     } catch (e) {
       console.error("Failed to fetch Solana Devnet markets:", e);
