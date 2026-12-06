@@ -46,17 +46,19 @@ export const LpHarvester: React.FC<Props> = ({
     if (!Number.isFinite(amt) || amt <= 0) return null;
     try {
       const s = simulateLpDeposit(
-        amt,
+        amt * 1_000_000,
         market.priceYes,
         market.lEff,
         Math.max(market.totalLpShares, 1),
         remSecs,
         market.lZero,
       );
+      const rawDailyLvr = expectedDailyLvr(market.priceYes, market.lEff, remSecs);
       return {
         ...s,
+        estDailyYieldUsdc: Number(s.estDailyYield || 0) / 1_000_000,
         terminalWealth: expectedTerminalWealth(amt),
-        dailyLvr: expectedDailyLvr(market.priceYes, market.lEff, remSecs),
+        dailyLvrUsdc: Number(rawDailyLvr || 0) / 1_000_000,
       };
     } catch {
       return null;
@@ -113,8 +115,8 @@ export const LpHarvester: React.FC<Props> = ({
         <div className="kpi-grid">
           <div className="kpi-card">
             <div className="metric-label">Effective Liquidity L_eff</div>
-            <div className="kpi-num mono">{market.lEff.toFixed(1)}</div>
-            <div className="card-sub">L₀ = {market.lZero.toFixed(4)}</div>
+            <div className="kpi-num mono">${(market.lEff / 1_000_000).toLocaleString(undefined, { maximumFractionDigits: 1 })}</div>
+            <div className="card-sub">L₀ = {(market.lZero / 1_000_000).toFixed(3)} / √s</div>
           </div>
           <div className="kpi-card">
             <div className="metric-label">Pool Value V(P)</div>
@@ -157,11 +159,11 @@ export const LpHarvester: React.FC<Props> = ({
             </div>
             <div className="quote-line">
               <span className="muted">Est. Daily dC_t Release Yield</span>
-              <span className="mono">${Number(sim.estDailyYield || 0).toFixed(3)} / day</span>
+              <span className="mono">${sim.estDailyYieldUsdc.toFixed(3)} / day</span>
             </div>
             <div className="quote-line">
-              <span className="muted">Uniform Daily LVR Bound</span>
-              <span className="mono warn-text">${Number(sim.dailyLvr || 0).toFixed(3)} / day</span>
+              <span className="muted">Pool Uniform Daily LVR Bound</span>
+              <span className="mono warn-text">${sim.dailyLvrUsdc.toFixed(2)} / day</span>
             </div>
           </div>
         )}

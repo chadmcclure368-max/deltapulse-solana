@@ -556,8 +556,8 @@ export const MarketDesk: React.FC<Props> = ({
 
         {selected && (
           <div className="card-sub" style={{ marginTop: 10 }}>
-            Live Pool Value: <span className="mono">${poolValue(selected.priceYes, selected.lEff).toFixed(2)}</span> ·{" "}
-            Effective Liquidity <span className="mono">L_eff = {selected.lEff.toFixed(1)}</span>
+            Live Pool Value: <span className="mono">${(poolValue(selected.priceYes, selected.lEff) / 1_000_000).toFixed(2)}</span> ·{" "}
+            Effective Liquidity <span className="mono">L_eff = ${(selected.lEff / 1_000_000).toFixed(1)}</span>
           </div>
         )}
       </div>

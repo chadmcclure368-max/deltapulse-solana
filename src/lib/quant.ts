@@ -235,6 +235,10 @@ export interface ParsedStrike {
 
 export function parsePerpStrikeFromName(name: string): ParsedStrike | null {
   const upper = name.toUpperCase();
+  // Skip cross-asset ratio markets (e.g. "SOL/ETH ratio closes above 0.08")
+  if (/\bRATIO\b|\b(SOL|BTC|ETH|JUP)\s*\/\s*(SOL|BTC|ETH|JUP)\b/.test(upper)) {
+    return null;
+  }
   const m = upper.match(/\b(SOL|BTC|ETH|JUP)\b[^<>]*?(>|>=|ABOVE|TOP|OVER|<|<=|BELOW|UNDER)\s*\$?\s*([0-9][0-9,]*(?:\.[0-9]+)?)(K)?/);
   if (!m) return null;
   const asset = m[1] as ParsedStrike["asset"];
