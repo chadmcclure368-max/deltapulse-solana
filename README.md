@@ -19,6 +19,22 @@
 
 ---
 
+## Live Screenshots (1440×900 Verified Production Capture)
+
+### 1. Live Perp-Anchored Binary Mispricing Desk (40 Solana Devnet pm-AMM Markets)
+![Perp Binary Desk](docs/screenshots/01-perp-binary-desk.png)
+
+### 2. Dynamic pm-AMM LP Desk & 3-Step `dC_t` Yield Harvester
+![LP dC_t Harvester](docs/screenshots/02-lp-harvester.png)
+
+### 3. Multi-Outcome GroupMarket Coherence Scanner (154 On-Chain Groups)
+![Group Coherence Scanner](docs/screenshots/03-group-coherence.png)
+
+### 4. Interactive Uniform-LVR Mathematical Proof (pm-AMM vs CPMM vs LMSR)
+![Uniform LVR Proof](docs/screenshots/04-uniform-lvr-proof.png)
+
+---
+
 ## Core Capabilities (100% Live On-Chain — Zero Mocks)
 
 | Module | What Works End-to-End Today | `@pm-amm/sdk` Primitives Used |

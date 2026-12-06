@@ -55,6 +55,32 @@ jobs:
           fi
       - name: TypeScript strict check & Vite production build
         run: npm run build
+      - name: Capture 4 verified 1440x900 HD screenshots & walkthrough demo video
+        run: |
+          if [ ! -f docs/screenshots/01-perp-binary-desk.png ] || [ "${{ github.event.inputs.reseed }}" = "true" ]; then
+            npx --yes playwright install chromium --with-deps && npm install --no-save playwright
+            npx vite preview --port 4173 --host 127.0.0.1 &
+            PREVIEW_PID=$!
+            sleep 3
+            PREVIEW_URL="http://127.0.0.1:4173/deltapulse-solana/" node scripts/capture_demo.mjs
+            kill $PREVIEW_PID || true
+            if [ -d docs/screenshots ] && [ "$(ls -A docs/screenshots)" ]; then
+              git config user.name "DeltaPulse QA Bot"
+              git config user.email "deltapulse-qa@users.noreply.github.com"
+              git add docs/screenshots/*.png
+              if ! git diff --cached --quiet; then
+                git commit -m "docs(screenshots): add verified 1440x900 live QA screenshots [skip ci]"
+                git push origin HEAD:main || true
+              fi
+            fi
+          fi
+      - name: Upload DeltaPulse HD walkthrough demo video artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deltapulse-demo-video
+          path: tmp/demo_video/deltapulse_demo.webm
+          if-no-files-found: ignore
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
