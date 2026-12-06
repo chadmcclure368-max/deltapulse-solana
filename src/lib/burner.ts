@@ -23,7 +23,8 @@ export const DEVNET = {
 };
 
 export const MAINNET = {
-  rpc: "https://api.mainnet-beta.solana.com",
+  rpc: "https://solana-rpc.publicnode.com",
+  fallbackRpcs: ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"],
   programId: new PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"),
   usdcMint: new PublicKey("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"),
 };

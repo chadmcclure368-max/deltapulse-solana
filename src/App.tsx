@@ -55,69 +55,86 @@ export default function App() {
         client.fetchAllGroups().catch(() => []),
       ]);
 
-      const parsed: EnrichedMarket[] = [];
+      const activeList: EnrichedMarket[] = [];
+      const expiredList: EnrichedMarket[] = [];
       const byPda = new Map<string, EnrichedMarket>();
 
       for (const { publicKey: pk, account: m } of rawMarkets) {
-        const endTs = m.endTs.toNumber();
-        const isSeeded = SEEDED_PDAS.has(pk.toBase58());
-        if ((m.resolved || endTs <= nowSecs) && !isSeeded) continue;
-        const lZero = i80f48ToNumber(m.lZero);
-        const rem = Math.max(endTs - nowSecs, 1);
-        const lEff = lZero * Math.sqrt(rem);
-        const x = i80f48ToNumber(m.reserveYes);
-        const y = i80f48ToNumber(m.reserveNo);
-        const priceYes = priceFromReserves(x, y, lEff);
-        const pVal = poolValue(priceYes, lEff) / 1_000_000;
-        const totalLpShares = i80f48ToNumber(m.totalLpShares);
-        const item: EnrichedMarket = {
-          pubkey: pk,
-          pubkeyStr: pk.toBase58(),
-          marketId: m.marketId.toNumber(),
-          name: decodeAccountName(m.name),
-          endTs,
-          resolved: m.resolved,
-          winningSide: m.winningSide,
-          x,
-          y,
-          lZero,
-          lEff,
-          priceYes,
-          poolValUsdc: Number.isFinite(pVal) ? pVal : 0,
-          totalLpShares,
-          isSeededByDeltaPulse: isSeeded,
-        };
-        parsed.push(item);
-        byPda.set(item.pubkeyStr, item);
+        try {
+          const endTs = Number(m.endTs.toString());
+          const marketId = String(m.marketId.toString());
+          const isSeeded = SEEDED_PDAS.has(pk.toBase58());
+          const isExpired = Boolean(m.resolved) || endTs <= nowSecs;
+          const lZero = i80f48ToNumber(m.lZero);
+          const rem = Math.max(endTs - nowSecs, 1);
+          const lEff = lZero * Math.sqrt(rem);
+          const x = i80f48ToNumber(m.reserveYes);
+          const y = i80f48ToNumber(m.reserveNo);
+          const priceYes = priceFromReserves(x, y, lEff);
+          const pVal = poolValue(priceYes, lEff) / 1_000_000;
+          const totalLpShares = i80f48ToNumber(m.totalLpShares);
+          const item: EnrichedMarket = {
+            pubkey: pk,
+            pubkeyStr: pk.toBase58(),
+            marketId,
+            name: decodeAccountName(m.name) || `Market #${marketId.slice(-6)}`,
+            endTs,
+            resolved: Boolean(m.resolved),
+            winningSide: Number(m.winningSide ?? 0),
+            x,
+            y,
+            lZero,
+            lEff,
+            priceYes: Number.isFinite(priceYes) ? priceYes : 0.5,
+            poolValUsdc: Number.isFinite(pVal) ? pVal : 0,
+            totalLpShares: Number.isFinite(totalLpShares) ? totalLpShares : 0,
+            isSeededByDeltaPulse: isSeeded,
+            isExpired,
+          };
+          byPda.set(item.pubkeyStr, item);
+          if (!isExpired || isSeeded) activeList.push(item);
+          else expiredList.push(item);
+        } catch {
+          // Skip malformed or legacy-layout accounts cleanly
+        }
       }
 
-      // Sort DeltaPulse seeded perp-anchored markets first, then by pool value desc
-      parsed.sort((a, b) => {
+      const sortFn = (a: EnrichedMarket, b: EnrichedMarket) => {
         if (a.isSeededByDeltaPulse !== b.isSeededByDeltaPulse) {
           return a.isSeededByDeltaPulse ? -1 : 1;
         }
         return b.poolValUsdc - a.poolValUsdc;
-      });
+      };
+      activeList.sort(sortFn);
+      expiredList.sort((a, b) => b.endTs - a.endTs);
+
+      // Show all active live markets (or top 25 most recent if none currently live)
+      const parsed = activeList.length > 0 ? activeList.slice(0, 40) : expiredList.slice(0, 25);
 
       setMarkets(parsed);
       setSelectedPda((prev) => (prev && byPda.has(prev) ? prev : parsed[0]?.pubkeyStr ?? null));
 
-      // Build multi-outcome groups
+      // Build multi-outcome groups safely (u64 groupId -> string)
       const gList: EnrichedGroup[] = [];
       for (const { publicKey: gpk, account: g } of rawGroups) {
-        const legCount = g.legCount ?? 0;
-        const legKeys: PublicKey[] = (g.legs || []).slice(0, legCount);
-        const legs = legKeys
-          .map((lk) => byPda.get(lk.toBase58()))
-          .filter((x): x is EnrichedMarket => Boolean(x));
-        if (legs.length >= 2) {
-          gList.push({
-            groupPdaStr: gpk.toBase58(),
-            groupId: g.groupId.toNumber(),
-            name: decodeAccountName(g.name),
-            resolved: g.resolved,
-            legs,
-          });
+        try {
+          const legCount = Number(g.legCount ?? 0);
+          const legKeys: PublicKey[] = (g.legs || []).slice(0, legCount);
+          const legs = legKeys
+            .map((lk) => byPda.get(lk.toBase58()))
+            .filter((x): x is EnrichedMarket => Boolean(x));
+          if (legs.length >= 2) {
+            const gId = String(g.groupId.toString());
+            gList.push({
+              groupPdaStr: gpk.toBase58(),
+              groupId: gId,
+              name: decodeAccountName(g.name) || `Group #${gId.slice(-6)}`,
+              resolved: Boolean(g.resolved),
+              legs,
+            });
+          }
+        } catch {
+          // Skip malformed group accounts
         }
       }
       setGroups(gList);
@@ -150,7 +167,7 @@ export default function App() {
       setSelectedNoBal(noBal);
       if (rawLp) {
         const sharesUi = i80f48ToNumber(rawLp.shares);
-        const depositedUsdc = rawLp.collateralDeposited.toNumber() / 1_000_000;
+        const depositedUsdc = Number(rawLp.collateralDeposited.toString()) / 1_000_000;
         const poolSharePct =
           selectedMarket.totalLpShares > 0 ? (sharesUi / selectedMarket.totalLpShares) * 100 : 0;
         setLpPos({ sharesUi, depositedUsdc, poolSharePct });

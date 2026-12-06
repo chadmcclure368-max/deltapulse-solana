@@ -23,31 +23,40 @@ export const MainnetTelemetry: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      try {
-        const conn = new Connection(MAINNET.rpc, "confirmed");
-        const [slot, accs] = await Promise.all([
-          conn.getSlot(),
-          conn.getProgramAccounts(MAINNET.programId, {
-            dataSlice: { offset: 0, length: 0 },
-          }),
-        ]);
-        if (cancelled) return;
-        const m443 = accs.filter((a) => a.account.data.length === 0).length;
-        setSnap({
-          loading: false,
-          slot,
-          programAccounts: accs.length,
-          marketAccounts443: m443,
-          error: null,
-        });
-      } catch (e) {
-        if (cancelled) return;
+      let lastErr: string | null = null;
+      for (const rpcUrl of MAINNET.fallbackRpcs) {
+        try {
+          const conn = new Connection(rpcUrl, "confirmed");
+          const slot = await conn.getSlot();
+          let accCount: number | null = null;
+          try {
+            const accs = await conn.getProgramAccounts(MAINNET.programId, {
+              dataSlice: { offset: 0, length: 0 },
+            });
+            accCount = accs.length;
+          } catch {
+            // Some public RPCs restrict getProgramAccounts; slot proves live Mainnet connectivity
+          }
+          if (cancelled) return;
+          setSnap({
+            loading: false,
+            slot,
+            programAccounts: accCount,
+            marketAccounts443: accCount,
+            error: null,
+          });
+          return;
+        } catch (e) {
+          lastErr = String((e as Error)?.message ?? e);
+        }
+      }
+      if (!cancelled) {
         setSnap({
           loading: false,
           slot: null,
           programAccounts: null,
           marketAccounts443: null,
-          error: String((e as Error)?.message ?? e),
+          error: lastErr,
         });
       }
     })();
@@ -82,8 +91,8 @@ export const MainnetTelemetry: React.FC = () => {
         <div className="kpi-grid">
           <div className="kpi-card">
             <div className="metric-label">Solana Mainnet Slot</div>
-            <div className="kpi-num mono">{snap.loading ? "..." : snap.slot?.toLocaleString() ?? "RPC rate-limited"}</div>
-            <div className="card-sub">api.mainnet-beta.solana.com</div>
+            <div className="kpi-num mono">{snap.loading ? "..." : snap.slot?.toLocaleString() ?? "Syncing"}</div>
+            <div className="card-sub">solana-rpc.publicnode.com</div>
           </div>
           <div className="kpi-card">
             <div className="metric-label">Live Mainnet Accounts</div>

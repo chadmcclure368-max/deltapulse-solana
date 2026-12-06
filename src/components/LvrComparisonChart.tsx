@@ -26,8 +26,18 @@ export const LvrComparisonChart: React.FC = () => {
   const toX = (p: number) => padL + ((p - 0.04) / 0.92) * plotW;
   const toY = (val: number) => padT + plotH - (Math.min(val, maxY) / maxY) * plotH;
 
-  const poly = (getter: (d: (typeof data)[0]) => number) =>
-    data.map((d) => `${toX(d.price).toFixed(1)},${toY(getter(d)).toFixed(1)}`).join(" ");
+  const pathD = (getter: (d: (typeof data)[0]) => number) =>
+    data
+      .map((d, i) => `${i === 0 ? "M" : "L"}${toX(d.price).toFixed(1)},${toY(getter(d)).toFixed(1)}`)
+      .join(" ");
+
+  const pmAreaD = useMemo(() => {
+    const line = pathD((d) => d.pmAmmLvrRate);
+    const lastX = toX(data[data.length - 1].price).toFixed(1);
+    const firstX = toX(data[0].price).toFixed(1);
+    const baseY = (padT + plotH).toFixed(1);
+    return `${line} L${lastX},${baseY} L${firstX},${baseY} Z`;
+  }, [data, maxY]);
 
   const pmStd = useMemo(() => {
     const vals = data.map((d) => d.pmAmmLvrRate);
@@ -105,9 +115,17 @@ export const LvrComparisonChart: React.FC = () => {
       </div>
 
       <svg
+        width="100%"
+        height="260"
         viewBox={`0 0 ${W} ${H}`}
-        style={{ width: "100%", height: "auto", background: "#080d17", borderRadius: 10, border: "1px solid #1e2c44" }}
+        style={{ width: "100%", height: 260, display: "block", background: "#080d17", borderRadius: 10, border: "1px solid #1e2c44" }}
       >
+        <defs>
+          <linearGradient id="pmFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#14f195" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="#14f195" stopOpacity="0.02" />
+          </linearGradient>
+        </defs>
         {/* Grid lines */}
         {[0, 0.25, 0.5, 0.75, 1].map((f) => {
           const y = padT + plotH * (1 - f);
@@ -138,9 +156,10 @@ export const LvrComparisonChart: React.FC = () => {
         ))}
 
         {/* Curves */}
-        <polyline fill="none" stroke="#ff4d6d" strokeWidth="2.2" points={poly((d) => d.cpmmLvrRate)} />
-        <polyline fill="none" stroke="#f5b942" strokeWidth="2.2" strokeDasharray="6 3" points={poly((d) => d.lmsrLvrRate)} />
-        <polyline fill="none" stroke="#14f195" strokeWidth="2.8" points={poly((d) => d.pmAmmLvrRate)} />
+        <path d={pmAreaD} fill="url(#pmFill)" />
+        <path d={pathD((d) => d.cpmmLvrRate)} fill="none" stroke="#ff4d6d" strokeWidth="2.2" />
+        <path d={pathD((d) => d.lmsrLvrRate)} fill="none" stroke="#f5b942" strokeWidth="2.2" strokeDasharray="6 3" />
+        <path d={pathD((d) => d.pmAmmLvrRate)} fill="none" stroke="#14f195" strokeWidth="2.8" />
 
         {/* Crosshair */}
         <line x1={toX(pt.price)} y1={padT} x2={toX(pt.price)} y2={padT + plotH} stroke="#38bdf8" strokeDasharray="3 3" />

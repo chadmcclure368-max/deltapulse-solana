@@ -13,7 +13,7 @@ import {
 export interface EnrichedMarket {
   pubkey: PublicKey;
   pubkeyStr: string;
-  marketId: number;
+  marketId: string;
   name: string;
   endTs: number;
   resolved: boolean;
@@ -26,6 +26,7 @@ export interface EnrichedMarket {
   poolValUsdc: number;
   totalLpShares: number;
   isSeededByDeltaPulse: boolean;
+  isExpired: boolean;
 }
 
 export interface TxReceipt {
@@ -379,7 +380,7 @@ export const MarketDesk: React.FC<Props> = ({
                   </div>
                   <div>
                     <div className="metric-label">Market ID</div>
-                    <div className="metric-val">#{m.marketId}</div>
+                    <div className="metric-val">#{m.marketId.length > 8 ? m.marketId.slice(-6) : m.marketId}</div>
                   </div>
                 </div>
               </div>

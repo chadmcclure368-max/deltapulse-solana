@@ -6,7 +6,7 @@ import type { EnrichedMarket, TxReceipt } from "./MarketDesk";
 
 export interface EnrichedGroup {
   groupPdaStr: string;
-  groupId: number;
+  groupId: string;
   name: string;
   resolved: boolean;
   legs: EnrichedMarket[];
