@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:31:36.327Z",
+  "generatedAt": "2026-12-06T13:33:41.862Z",
   "cluster": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
@@ -9,10 +9,10 @@
     "ETH": 1430,
     "JUP": 0.2083
   },
-  "builderWallet": "6knVWxodb9bQparnz8GRHq1QnjhLt9y6d86xE6jzYm9H",
+  "builderWallet": "7zp4P4oKdkoNUW73J1XySEBjaL5frtp2gAPx6sVoZcPa",
   "traderWallets": [
-    "EsvhHnQ1V2b1gRpQqPVimubACYaRJ1sGDosAG94MsSuJ",
-    "6mg38ek7W6hUJfdC6M6mrMuboc8xLSKJVN8VxY4KNqbd"
+    "FAhDnqtyEJEwGjTLzdhjx35uuzpfNvf78CLAFpf96wuK",
+    "H9qenqCNF8p7GX95L6XEF5Sbo6aEuhsDxaiczpea1ucm"
   ],
   "markets": [],
   "groups": [],
