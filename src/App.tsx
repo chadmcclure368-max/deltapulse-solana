@@ -11,11 +11,11 @@ import { LpHarvester, type LpPositionView } from "./components/LpHarvester";
 import { GroupCoherence, type EnrichedGroup } from "./components/GroupCoherence";
 import { LvrComparisonChart } from "./components/LvrComparisonChart";
 import { MainnetTelemetry } from "./components/MainnetTelemetry";
-import proofData from "./data/onchain_proof.json";
+import { ONCHAIN_PROOF } from "./lib/proofTypes";
 
 type TabId = "desk" | "lp" | "groups" | "lvr" | "telemetry";
 
-const SEEDED_PDAS = new Set((proofData.markets || []).map((m) => m.marketPda));
+const SEEDED_PDAS = new Set(ONCHAIN_PROOF.markets.map((m) => m.marketPda));
 
 export default function App() {
   const { publicKey, client, connection, balances, status, error, refresh, requestFaucet, reset } =
@@ -262,7 +262,7 @@ export default function App() {
           4. Uniform LVR Proof (pm-AMM vs CPMM/LMSR)
         </button>
         <button className={`tab-btn ${tab === "telemetry" ? "active" : ""}`} onClick={() => setTab("telemetry")}>
-          5. Mainnet &amp; Verified On-Chain Proof ({proofData.transactions.length} TXs)
+          5. Mainnet &amp; Verified On-Chain Proof ({ONCHAIN_PROOF.transactions.length} TXs)
         </button>
       </nav>
 

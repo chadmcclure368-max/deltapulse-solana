@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Connection } from "@solana/web3.js";
 import { MAINNET } from "../lib/burner";
-import proofData from "../data/onchain_proof.json";
+import { ONCHAIN_PROOF } from "../lib/proofTypes";
 
 interface MainnetSnap {
   loading: boolean;
@@ -56,7 +56,7 @@ export const MainnetTelemetry: React.FC = () => {
     };
   }, []);
 
-  const s = proofData.summary;
+  const s = ONCHAIN_PROOF.summary;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -114,7 +114,7 @@ export const MainnetTelemetry: React.FC = () => {
             </div>
           </div>
           <span className="badge green">
-            {proofData.generatedAt ? `Synced ${proofData.generatedAt.slice(0, 16)} UTC` : "Ready to Seed"}
+            {ONCHAIN_PROOF.generatedAt ? `Synced ${ONCHAIN_PROOF.generatedAt.slice(0, 16)} UTC` : "Ready to Seed"}
           </span>
         </div>
 
@@ -149,7 +149,7 @@ export const MainnetTelemetry: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {proofData.transactions.map((tx) => (
+              {ONCHAIN_PROOF.transactions.map((tx) => (
                 <tr key={tx.signature}>
                   <td>
                     <span className="badge violet">{tx.kind}</span>
@@ -166,10 +166,10 @@ export const MainnetTelemetry: React.FC = () => {
                   </td>
                 </tr>
               ))}
-              {proofData.transactions.length === 0 && (
+              {ONCHAIN_PROOF.transactions.length === 0 && (
                 <tr>
                   <td colSpan={5} className="muted">
-                    Run `npm run keeper:seed` to populate live Devnet TX receipts.
+                    Scheduled keeper automatically seeds 4 Perp Binary Markets + 1 GroupMarket + multi-wallet swaps as soon as the Devnet faucet daily window resets (~02:30 CST), or run `npm run keeper:seed` with any funded devnet wallet.
                   </td>
                 </tr>
               )}

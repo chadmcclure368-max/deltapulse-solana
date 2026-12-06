@@ -1,8 +1,9 @@
 import { Buffer } from "buffer";
 
-if (typeof globalThis.Buffer === "undefined") {
-  (globalThis as unknown as { Buffer: typeof Buffer }).Buffer = Buffer;
+const g = globalThis as Record<string, unknown>;
+if (typeof g.Buffer === "undefined") {
+  g.Buffer = Buffer;
 }
-if (typeof (globalThis as unknown as { process?: unknown }).process === "undefined") {
-  (globalThis as unknown as { process: { env: Record<string, string> } }).process = { env: {} };
+if (typeof g.process === "undefined") {
+  g.process = { env: {} };
 }
