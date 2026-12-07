@@ -1,61 +1,61 @@
 {
-  "generatedAt": "2026-12-07T02:28:36.480Z",
+  "generatedAt": "2026-12-07T20:38:35.713Z",
   "cluster": "devnet",
   "programId": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y",
   "usdcMint": "3WQ8hCqTNwjrh8WzE2XyoZoUrd1miPcwWfMkmFPUMEWZ",
   "liveSpotSnapshot": {
-    "SOL": 61.64,
-    "BTC": 46944,
-    "ETH": 1455,
-    "JUP": 0.2119
+    "SOL": 59.36,
+    "BTC": 47622,
+    "ETH": 1457,
+    "JUP": 0.201
   },
-  "builderWallet": "BpCD1gbjti9uKNeTk519Y4yvXmoN5mcRVotBBC7toi3q",
+  "builderWallet": "DRuFXzAzs8WyX7pxZhainKH5y4BWM2Vq9A9fu1Si4oQC",
   "traderWallets": [
-    "Da3XsFbgepQkHJi9Z1Ta7XddP1R8QGJZeP3K9D87hQr4",
-    "Aipdjgc2V1bDXE8pLp12CWRgKUBGqXpZJ8C2QRD3KYrW"
+    "5A88Urd7jrvVy3xCzHPiin7FhLMpmeXmrHC5s5xZ4ZtB",
+    "F4Xsd2w9Qzr5g6VGRk3uyrtUoXt9AiDjcig3xaApzu69"
   ],
   "markets": [],
   "groups": [],
   "transactions": [
     {
       "kind": "faucet",
-      "wallet": "BpCD1gbjti9uKNeTk519Y4yvXmoN5mcRVotBBC7toi3q",
+      "wallet": "DRuFXzAzs8WyX7pxZhainKH5y4BWM2Vq9A9fu1Si4oQC",
       "marketName": "Devnet Faucet (Builder)",
       "marketPda": null,
       "amountUsdc": 1000,
-      "signature": "4FPDpsW1bjoWtCECbxCCtrpS83NSEpBUfCwUZzgaFtjKtZzaLZYiuFAusuPKZNFikJMSJ5o2BkcK4odRHmydiss4",
-      "solscanUrl": "https://solscan.io/tx/4FPDpsW1bjoWtCECbxCCtrpS83NSEpBUfCwUZzgaFtjKtZzaLZYiuFAusuPKZNFikJMSJ5o2BkcK4odRHmydiss4?cluster=devnet",
-      "timestamp": "2026-12-07T02:28:26.402Z"
+      "signature": "4VP4RTwrG5cJf4Z8RQnsRiPACaH9WaMRrdkTkhyHvn9tnbjpa9hXFdtSrsky8pXnbgsruPskYMpTHk4ACg5VcUrr",
+      "solscanUrl": "https://solscan.io/tx/4VP4RTwrG5cJf4Z8RQnsRiPACaH9WaMRrdkTkhyHvn9tnbjpa9hXFdtSrsky8pXnbgsruPskYMpTHk4ACg5VcUrr?cluster=devnet",
+      "timestamp": "2026-12-07T20:38:24.447Z"
     },
     {
       "kind": "faucet",
-      "wallet": "Da3XsFbgepQkHJi9Z1Ta7XddP1R8QGJZeP3K9D87hQr4",
+      "wallet": "5A88Urd7jrvVy3xCzHPiin7FhLMpmeXmrHC5s5xZ4ZtB",
       "marketName": "Devnet Faucet (Trader 1)",
       "marketPda": null,
       "amountUsdc": 1000,
-      "signature": "hHDqTNiUuarjUjUrZB2Ns9iLziHRwxStCuRbtvanhryQXqXMaNK963NkW329mnCoqhKnTQepM6wcRQqc3BdSpJk",
-      "solscanUrl": "https://solscan.io/tx/hHDqTNiUuarjUjUrZB2Ns9iLziHRwxStCuRbtvanhryQXqXMaNK963NkW329mnCoqhKnTQepM6wcRQqc3BdSpJk?cluster=devnet",
-      "timestamp": "2026-12-07T02:28:29.180Z"
+      "signature": "64PnQYQx4ybqx9FavVkLgjafaaoGjW5z1R2bMtssKE7jsRZpHpQ9zN9cfcNF43dCnaLVHRQgog3f8dbTQNcbZfE5",
+      "solscanUrl": "https://solscan.io/tx/64PnQYQx4ybqx9FavVkLgjafaaoGjW5z1R2bMtssKE7jsRZpHpQ9zN9cfcNF43dCnaLVHRQgog3f8dbTQNcbZfE5?cluster=devnet",
+      "timestamp": "2026-12-07T20:38:26.774Z"
     },
     {
       "kind": "faucet",
-      "wallet": "Aipdjgc2V1bDXE8pLp12CWRgKUBGqXpZJ8C2QRD3KYrW",
+      "wallet": "F4Xsd2w9Qzr5g6VGRk3uyrtUoXt9AiDjcig3xaApzu69",
       "marketName": "Devnet Faucet (Trader 2)",
       "marketPda": null,
       "amountUsdc": 1000,
-      "signature": "4ygjgkGoY7z6taMoMN9aPiA6W3HyE8YcDYH76RXtieXwdDDD7k5fkowA3i7WikRkpsHuitdPxxtADDTbfNEP9rrD",
-      "solscanUrl": "https://solscan.io/tx/4ygjgkGoY7z6taMoMN9aPiA6W3HyE8YcDYH76RXtieXwdDDD7k5fkowA3i7WikRkpsHuitdPxxtADDTbfNEP9rrD?cluster=devnet",
-      "timestamp": "2026-12-07T02:28:32.028Z"
+      "signature": "3EXskCbJEaKBiTQG9MRLhYauBDUyf14g8JiFGkuPLCF68fz9wdUgV48yusk7sCZrDTeA15T3KVRB4GFci9NbCcWS",
+      "solscanUrl": "https://solscan.io/tx/3EXskCbJEaKBiTQG9MRLhYauBDUyf14g8JiFGkuPLCF68fz9wdUgV48yusk7sCZrDTeA15T3KVRB4GFci9NbCcWS?cluster=devnet",
+      "timestamp": "2026-12-07T20:38:29.226Z"
     },
     {
       "kind": "faucet",
-      "wallet": "BWJuCrhbVfNkyBXVDtvFQcuR9f1kkZMHzyNo3WtyqqB",
+      "wallet": "Eu6DJYLDAb2ZQemfbENPqz6TkYfnb1s8paBR6CxqMSCr",
       "marketName": "Devnet Faucet (Group Builder)",
       "marketPda": null,
       "amountUsdc": 1000,
-      "signature": "WMy5H4ekNHCtoDi4Nwujgrcvo9X7UnCQZ43mJbtoX1TgywLCKfLARoCgydgnV9i3LnSumCxZS7eTxjD24z5M5nD",
-      "solscanUrl": "https://solscan.io/tx/WMy5H4ekNHCtoDi4Nwujgrcvo9X7UnCQZ43mJbtoX1TgywLCKfLARoCgydgnV9i3LnSumCxZS7eTxjD24z5M5nD?cluster=devnet",
-      "timestamp": "2026-12-07T02:28:35.063Z"
+      "signature": "5ZfdfYVxBjAJ13M2XTgc3JwGkDAxcCvQ2q3EVetmjwys9wTuRYJAoh9ENzzmea2ryaTLsBDV5hj9fU7xaBHWYPAz",
+      "solscanUrl": "https://solscan.io/tx/5ZfdfYVxBjAJ13M2XTgc3JwGkDAxcCvQ2q3EVetmjwys9wTuRYJAoh9ENzzmea2ryaTLsBDV5hj9fU7xaBHWYPAz?cluster=devnet",
+      "timestamp": "2026-12-07T20:38:34.458Z"
     }
   ],
   "summary": {
